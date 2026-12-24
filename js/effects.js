@@ -8,7 +8,7 @@ export class VFXEngine {
     this.ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
     this.onStats = onStats;
     this.width = 1; this.height = 1; this.dpr = 1;
-    this.particles = []; this.rings = []; this.ribbons = []; this.bursts = [];
+    this.particles = []; this.rings = []; this.ribbons = []; this.bursts = []; this.chains = []; this.waves = [];
     this.skill = "ultimate"; this.elapsed = 0; this.last = 0; this.fps = 0;
     this.quality = "balanced"; this.reduced = false; this.running = false;
     this.pointer = {x:.5,y:.54}; this.frame = 0;
@@ -29,7 +29,7 @@ export class VFXEngine {
   setReduced(value) { this.reduced=value; }
   start() { if(!this.running){this.running=true;requestAnimationFrame(this.loop);} }
   stop() { this.running=false; }
-  clear() { this.particles.length=0;this.rings.length=0;this.ribbons.length=0;this.bursts.length=0; }
+  clear() { this.particles.length=0;this.rings.length=0;this.ribbons.length=0;this.bursts.length=0;this.chains.length=0;this.waves.length=0; }
   trigger(skill=this.skill, x=.5, y=.54) {
     this.skill=skill;this.pointer={x:clamp(x,0,1),y:clamp(y,0,1)};
     const px=this.width*this.pointer.x, py=this.height*this.pointer.y;
@@ -47,6 +47,7 @@ export class VFXEngine {
       this.bursts.push({x:px,y:py,life:.3,max:.3,r:8});
     } else if(skill==="one"){
       addRing(12,210,.72,4,"gold");addRing(30,155,.9,2,"cyan");addBurst(48,150,.75,"cyan");addBurst(28,95,.85,"gold");
+      this.waves.push({x:px,y:py,r:8,life:.8,max:.8});
       this.bursts.push({x:px,y:py,life:.65,max:.65,r:12});
     } else if(skill==="two"){
       addRing(16,115,.9,3,"cyan");addBurst(30,115,.8,"gold");
@@ -56,6 +57,8 @@ export class VFXEngine {
       addRing(5,170,1.5,5,"gold");addRing(24,140,1.8,3,"cyan");addRing(48,105,2,2,"gold");
       addBurst(75,175,1.5,"cyan");addBurst(55,125,1.7,"gold");
       for(let i=0;i<(reduced?3:7);i++)this.ribbons.push({x:px,y:py,angle:i*TAU/7,life:1.8,max:1.8,length:rand(90,165),kind:"ribbon",phase:rand(0,TAU)});
+      for(let i=0;i<6;i++)this.chains.push({x:px,y:py,angle:i*TAU/6,life:1.55,max:1.55,length:rand(90,145),phase:rand(0,TAU)});
+      this.waves.push({x:px,y:py,r:5,life:1.25,max:1.25});
       this.bursts.push({x:px,y:py,life:1.25,max:1.25,r:15});
     }
     const cap=this.quality==="low"?115:this.quality==="high"?360:230;
@@ -76,6 +79,10 @@ export class VFXEngine {
     this.rings=this.rings.filter(r=>r.life>0);
     for(const r of this.ribbons)r.life-=dt;
     this.ribbons=this.ribbons.filter(r=>r.life>0);
+    for(const r of this.chains)r.life-=dt;
+    this.chains=this.chains.filter(r=>r.life>0);
+    for(const w of this.waves){w.r+=260*dt;w.life-=dt;}
+    this.waves=this.waves.filter(w=>w.life>0);
     for(const b of this.bursts){b.life-=dt;b.r+=150*dt;}
     this.bursts=this.bursts.filter(b=>b.life>0);
   }
@@ -90,7 +97,9 @@ export class VFXEngine {
     c.beginPath();c.arc(0,0,Math.min(w,h)*.29,0,TAU);c.stroke();
     c.setLineDash([3,9]);c.beginPath();c.arc(0,0,Math.min(w,h)*.38,0,TAU);c.stroke();c.setLineDash([]);c.restore();
     for(const r of this.rings)this.drawRing(r);
+    for(const w of this.waves)this.drawWave(w);
     for(const r of this.ribbons)this.drawRibbon(r);
+    for(const r of this.chains)this.drawChain(r);
     for(const b of this.bursts)this.drawBurst(b);
     for(const p of this.particles)this.drawParticle(p);
     // Core sigil
@@ -120,6 +129,31 @@ export class VFXEngine {
     c.strokeStyle="#40d8ff";c.lineWidth=this.quality==="low"?5:8;c.shadowColor="#178dff";c.shadowBlur=14;
     c.beginPath();for(let i=0;i<=30;i++){const t=i/30,rad=16+t*r.length,ang=phase+t*2.8;const x=Math.cos(ang)*rad,y=Math.sin(ang)*rad*.38;if(i===0)c.moveTo(x,y);else c.lineTo(x,y);}c.stroke();
     c.strokeStyle="#efc66e";c.lineWidth=2;c.shadowBlur=5;c.beginPath();for(let i=0;i<=24;i++){const t=i/24,rad=22+t*r.length*.88,ang=phase+t*2.8+.18;const x=Math.cos(ang)*rad,y=Math.sin(ang)*rad*.38;if(i===0)c.moveTo(x,y);else c.lineTo(x,y);}c.stroke();
+    c.restore();
+  }
+
+  drawWave(w) {
+    const c=this.ctx,a=clamp(w.life/w.max,0,1);
+    c.save();c.translate(w.x,w.y);c.globalAlpha=a*.8;
+    c.strokeStyle="#55dcff";c.lineWidth=5;c.shadowColor="#238fff";c.shadowBlur=14;
+    c.beginPath();c.ellipse(0,0,w.r,w.r*.34,0,0,TAU);c.stroke();
+    c.strokeStyle="#edc46e";c.lineWidth=1.5;c.beginPath();c.ellipse(0,0,w.r*.88,w.r*.29,0,0,TAU);c.stroke();
+    c.restore();
+  }
+  drawChain(r) {
+    const c=this.ctx,a=clamp(r.life/r.max,0,1);
+    c.save();c.translate(r.x,r.y);c.rotate(r.angle);c.globalAlpha=a*.9;
+    const segments=this.quality==="low"?7:12;
+    c.strokeStyle="#e9c16e";c.lineWidth=2;c.shadowColor="#3bcfff";c.shadowBlur=this.quality==="low"?3:9;
+    c.beginPath();
+    for(let i=0;i<=segments;i++){
+      const t=i/segments,rad=22+t*r.length,offset=Math.sin(t*8+(r.max-r.life)*5+(r.phase||0))*9;
+      const x=rad,y=offset;
+      if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
+      if(i>0&&i%2===0){c.moveTo(x-4,y-4);c.lineTo(x+4,y+4);}
+    }
+    c.stroke();
+    for(let i=0;i<=segments;i+=2){const t=i/segments,rad=22+t*r.length,offset=Math.sin(t*8+(r.max-r.life)*5+(r.phase||0))*9;c.beginPath();c.arc(rad,offset,2.5,0,TAU);c.stroke();}
     c.restore();
   }
   drawBurst(b) {
