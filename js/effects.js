@@ -73,6 +73,8 @@ export class VFXEngine {
     requestAnimationFrame(this.loop);
   }
   update(dt) {
+    const motionScale=this.reduced?.58:1;
+    dt*=motionScale;
     for(const p of this.particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=p.drag;p.vy=p.vy*p.drag+14*dt;p.life-=dt;}
     this.particles=this.particles.filter(p=>p.life>0);
     for(const r of this.rings){r.r+=r.speed*dt;r.life-=dt;r.rotation+=dt*.55;}
