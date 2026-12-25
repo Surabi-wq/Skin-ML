@@ -6,6 +6,8 @@ const APP_SHELL = [
   "./manifest.webmanifest",
   "./assets/atlas-mark.svg",
   "./assets/sarung-atlas-icon.svg",
+  "./assets/sarung-atlas-192.png",
+  "./assets/sarung-atlas-512.png",
   "./js/main.js",
   "./js/effects.js"
 ];
