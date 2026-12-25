@@ -54,3 +54,12 @@ document.addEventListener("visibilitychange",()=>{
 });
 window.addEventListener("beforeunload",()=>engine.destroy());
 selectSkill("ultimate");
+
+// Register the offline app shell when served from HTTPS or localhost.
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(error => {
+      console.warn("Sarung Atlas offline support could not be enabled:", error);
+    });
+  }, { once: true });
+}
