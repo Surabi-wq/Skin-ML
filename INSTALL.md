@@ -1,17 +1,43 @@
-# Panduan pemasangan paket HTML — Sarung Atlas
+# Panduan pemasangan — Sarung Atlas v0.3.0
 
-## Apa yang dipasang?
-Paket ini adalah **showcase HTML mandiri** dengan simulasi efek skill Canvas 2D. Paket ini dapat dipasang pada website/proyek HTML milik sendiri. Paket ini **bukan installer skin untuk klien Mobile Legends**, tidak mengganti file game, dan tidak melewati proteksi game.
+## Jenis paket
+Ini adalah **web app/showcase mandiri (PWA)** dengan simulasi efek skill Canvas 2D. Bukan APK Android dan bukan installer skin Mobile Legends. Paket ini tidak mengganti file game, tidak memodifikasi klien MLBB, dan tidak melewati proteksi game.
 
-## Cara menjalankan langsung di Android
-1. Unduh dan ekstrak `Sarung-Atlas-HTML.zip`.
-2. Buka folder `Sarung-Atlas`.
-3. Buka `index.html` menggunakan browser modern. Jika browser membatasi JavaScript module dari `file://`, jalankan melalui server statis lokal atau hosting HTTPS.
+## Cara termudah memasang di Android
+PWA harus dibuka melalui situs HTTPS (atau localhost untuk pengujian). Membuka file HTML langsung dari pengelola berkas tidak mengaktifkan service worker/PWA.
 
-## Integrasi ke halaman HTML yang sudah ada
-1. Salin seluruh folder `Sarung-Atlas` ke direktori website Anda.
-2. Tambahkan iframe berikut pada halaman yang ingin menampilkan showcase:
+1. Unduh ZIP `Sarung-Atlas-HTML.zip` dan ekstrak.
+2. Unggah seluruh isi folder `Sarung-Atlas` ke hosting website HTTPS milik Anda. Jangan memisahkan `index.html`, folder `assets`, `js`, atau file `manifest.webmanifest` dan `service-worker.js`.
+3. Buka alamat website tersebut di Google Chrome Android.
+4. Tunggu sampai halaman tampil sepenuhnya setidaknya satu kali.
+5. Buka menu Chrome (⋮), pilih **Install app** atau **Tambahkan ke layar utama**. Nama menu dapat berbeda sesuai versi Chrome.
+6. Konfirmasi pemasangan. Ikon **Sarung Atlas** akan muncul di layar utama.
+7. Buka ikon tersebut seperti aplikasi biasa. Setelah kunjungan pertama berhasil, app shell dapat dibuka tanpa koneksi internet.
 
+## Cara memasang di iPhone/iPad
+1. Host paket di alamat HTTPS.
+2. Buka alamatnya menggunakan Safari.
+3. Tekan tombol Share/Bagikan.
+4. Pilih **Add to Home Screen / Tambahkan ke Layar Utama**.
+5. Pastikan nama Sarung Atlas, lalu tekan Add/Tambahkan.
+
+Dukungan offline dan perilaku instalasi dapat berbeda menurut versi iOS dan kebijakan cache browser.
+
+## Menjalankan di komputer untuk mencoba
+Dengan Python 3 terpasang, buka terminal di folder proyek lalu jalankan:
+```sh
+python3 -m http.server 8080
+```
+Buka `http://localhost:8080` pada browser. Ini cocok untuk pengujian lokal; perangkat lain tidak otomatis dapat mengakses alamat localhost komputer.
+
+## Membuat ZIP sendiri
+```sh
+python3 tools/build_package.py
+```
+Hasilnya: `dist/Sarung-Atlas-HTML.zip`.
+
+## Integrasi ke website lain
+Salin seluruh folder hasil ekstrak ke website, lalu gunakan iframe:
 ```html
 <iframe
   src="./Sarung-Atlas/index.html"
@@ -22,19 +48,10 @@ Paket ini adalah **showcase HTML mandiri** dengan simulasi efek skill Canvas 2D.
 </iframe>
 ```
 
-3. Sesuaikan path `src` dengan lokasi folder pada website Anda.
+## Jika tidak muncul pilihan Install
+- Pastikan alamat memakai HTTPS (kecuali localhost).
+- Pastikan file `manifest.webmanifest`, `service-worker.js`, dan ikon `assets/sarung-atlas-icon.svg` dapat dibuka.
+- Pastikan semua folder diunggah dengan struktur aslinya.
+- Muat ulang halaman setelah upload selesai.
 
-## Integrasi tanpa iframe
-Jangan hanya menyalin satu file JavaScript. Showcase membutuhkan file `styles.css`, modul `js/main.js`, `js/effects.js`, dan aset `assets/atlas-mark.svg` dengan struktur direktori yang tetap. Cara paling aman adalah meng-host seluruh folder lalu menautkan halaman `index.html`.
-
-## Cara membuat ZIP sendiri
-Pastikan Python 3 tersedia, lalu jalankan:
-
-```sh
-python3 tools/build_package.py
-```
-
-Hasilnya berada di `dist/Sarung-Atlas-HTML.zip`.
-
-## Tentang video referensi
-Langkah pemasangan pada video YouTube yang sebelumnya dibagikan belum dapat diverifikasi karena transkrip/isi videonya tidak tersedia melalui akses yang ada. Karena itu, panduan ini hanya menjamin alur pemasangan HTML/web yang dijelaskan di atas. Untuk menyesuaikan dengan metode tertentu pada video, diperlukan tangkapan layar atau urutan langkah pemasangan dari video tersebut.
+**Catatan:** Instalasi ini menambahkan web app Sarung Atlas ke layar utama ponsel. Ini tidak memasang skin ke dalam game Mobile Legends.
