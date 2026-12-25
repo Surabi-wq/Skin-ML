@@ -76,7 +76,7 @@ class AssetWorkspaceTests(unittest.TestCase):
         self.assertEqual((self.active / "atlas.png").read_bytes(), b"version-one")
         aw.activate("v2")
         self.assertEqual((self.active / "atlas.png").read_bytes(), b"version-two")
-        aw.restore()
+        aw.restore(None)
         self.assertEqual((self.active / "atlas.png").read_bytes(), b"version-one")
 
 
