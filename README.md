@@ -52,3 +52,14 @@ Output: `dist/Sarung-Atlas-HTML.zip`. Extract the ZIP and host the complete `Sar
 
 ## Validation
 Run `npm run check`, `npm run validate`, and `npm run package`. A real browser/device installation and offline test must still be performed on a target device before claiming device-level QA.
+## Original asset workspace
+A separate Python workflow is available for importing and managing original, user-owned art/audio/model assets without touching any game client:
+
+```sh
+python3 tools/asset_workspace.py import ./my-original-assets.zip --name atlas-concept
+python3 tools/asset_workspace.py preview atlas-concept
+python3 tools/asset_workspace.py activate atlas-concept
+python3 tools/asset_workspace.py restore
+```
+
+It validates ZIP paths and file types, records SHA-256 hashes, stages activation, backs up the previous workspace, and supports restore. See [docs/ASSET_WORKSPACE.md](docs/ASSET_WORKSPACE.md). It is not an MLBB installer and has no access to game directories.
