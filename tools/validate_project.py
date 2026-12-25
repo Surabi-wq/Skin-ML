@@ -14,6 +14,8 @@ required = [
     "styles.css",
     "assets/atlas-mark.svg",
     "assets/sarung-atlas-icon.svg",
+    "assets/sarung-atlas-192.png",
+    "assets/sarung-atlas-512.png",
     "js/main.js",
     "js/effects.js",
     "manifest.webmanifest",
@@ -43,6 +45,10 @@ if web_manifest.get("short_name") != "Sarung Atlas":
     raise SystemExit("PWA short_name mismatch")
 if "./service-worker.js" not in (ROOT / "js/main.js").read_text(encoding="utf-8"):
     raise SystemExit("Service worker registration is missing")
+
+icon_sizes = {icon.get("sizes") for icon in web_manifest.get("icons", [])}
+if not {"192x192", "512x512"}.issubset(icon_sizes):
+    raise SystemExit("PWA manifest must declare 192x192 and 512x512 icons")
 for icon in web_manifest.get("icons", []):
     icon_path = ROOT / icon["src"]
     if not icon_path.is_file():
