@@ -22,6 +22,9 @@ required = [
     "service-worker.js",
     "INSTALL.md",
     "tools/build_package.py",
+    "tools/asset_workspace.py",
+    "docs/ASSET_WORKSPACE.md",
+    "tests/test_asset_workspace.py",
 ]
 for relative in required:
     if not (ROOT / relative).is_file():
