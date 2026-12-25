@@ -180,8 +180,8 @@ def restore(backup_name: str | None) -> None:
     if not BACKUPS.is_dir():
         raise FileNotFoundError("Belum ada backup workspace.")
     candidates = sorted(p for p in BACKUPS.iterdir() if p.is_dir())
-    selected = BACKUPS / backup_name if backup_name else (candidates[-1] if candidates else None)
-    if selected is None or not selected.is_dir():
+    selected = BACKUPS / safe_name(backup_name) if backup_name else (candidates[-1] if candidates else None)
+    if selected is None or selected.is_symlink() or selected.resolve().parent != BACKUPS.resolve() or not selected.is_dir():
         raise FileNotFoundError("Backup yang diminta tidak ditemukan.")
     staged = WORKSPACE / "restore.next"
     if staged.exists():
