@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Sarung Atlas — Penjaga Samudra Nusantara",
+  "short_name": "Sarung Atlas",
+  "description": "Showcase interaktif konsep skin Sarung Atlas.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "icons": [
+    { "src": "assets/sarung-atlas-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
