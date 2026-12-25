@@ -1,11 +1,12 @@
 {
   "name": "sarung-atlas-skin-showcase",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Sarung Atlas lightweight HTML and Canvas 2D visual skin concept",
+  "description": "Sarung Atlas offline-ready HTML and Canvas 2D visual skin concept",
   "type": "module",
   "scripts": {
     "check": "node --check js/main.js && node --check js/effects.js",
+    "validate": "python3 tools/validate_project.py",
     "package": "python3 tools/build_package.py"
   }
 }
