@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a portable ZIP of the standalone Sarung Atlas HTML showcase."""
+"""Build and verify a portable ZIP of the Sarung Atlas offline-ready web app."""
 from __future__ import annotations
 
 import hashlib
@@ -13,16 +13,25 @@ OUTPUT = DIST / "Sarung-Atlas-HTML.zip"
 INCLUDE = [
     "index.html",
     "styles.css",
+    "manifest.webmanifest",
+    "service-worker.js",
     "skin-package.json",
     "INSTALL.md",
     "README.md",
     "assets/atlas-mark.svg",
+    "assets/sarung-atlas-icon.svg",
     "js/main.js",
     "js/effects.js",
 ]
 
 
 def main() -> None:
+    package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    metadata = json.loads((ROOT / "skin-package.json").read_text(encoding="utf-8"))
+    version = package["version"]
+    if metadata.get("version") != version:
+        raise SystemExit("Version mismatch between package.json and skin-package.json")
+
     missing = [name for name in INCLUDE if not (ROOT / name).is_file()]
     if missing:
         raise SystemExit("Missing package files: " + ", ".join(missing))
@@ -30,12 +39,11 @@ def main() -> None:
     DIST.mkdir(parents=True, exist_ok=True)
     manifest = {
         "name": "Sarung Atlas",
-        "version": "0.2.0",
+        "version": version,
         "entry": "index.html",
-        "format": "standalone-html",
+        "format": "standalone-html-pwa",
         "files": {},
     }
-
     for name in INCLUDE:
         payload = (ROOT / name).read_bytes()
         manifest["files"][name] = {
@@ -56,10 +64,12 @@ def main() -> None:
         if bad:
             raise SystemExit(f"ZIP integrity check failed at {bad}")
         names = archive.namelist()
-        if "Sarung-Atlas/index.html" not in names:
-            raise SystemExit("ZIP entry point missing")
+        required_entries = {f"Sarung-Atlas/{name}" for name in INCLUDE}
+        if not required_entries.issubset(names):
+            raise SystemExit("One or more required package entries are missing")
 
     print(f"Created: {OUTPUT}")
+    print(f"Version: {version}")
     print(f"Size: {OUTPUT.stat().st_size} bytes")
     print(f"Entries: {len(INCLUDE) + 1}")
 
