@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Sarung Atlas — Penjaga Samudra Nusantara. Showcase konsep skin dan simulasi efek skill 2D ringan.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sarung Atlas">
+  <title>Sarung Atlas — Penjaga Samudra Nusantara</title>
+  <link rel="icon" href="assets/atlas-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/sarung-atlas-icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Sarung Atlas beranda">
+      <img src="assets/atlas-mark.svg" alt="" width="38" height="38">
+      <span><b>SKIN LAB</b><small>FAN CONCEPT / 01</small></span>
+    </a>
+    <span class="top-tag"><i></i> VISUAL CONCEPT</span>
+  </header>
+
+  <main id="home">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">PENJAGA SAMUDRA NUSANTARA</p>
+        <h1>SARUNG<br><em>ATLAS</em></h1>
+        <p class="intro">Warisan motif Nusantara dibalut baja samudra. Sebuah konsep skin dengan energi biru, ukiran emas, dan efek pertarungan yang hidup.</p>
+        <div class="hero-meta">
+          <span><b>01</b> CUSTOM SKIN</span><span><b>02</b> BATIK ENERGY</span><span><b>03</b> LIGHTWEIGHT VFX</span>
+        </div>
+        <a class="jump-link" href="#skill-lab">JELAJAHI EFEK SKILL <span>↘</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="art-frame">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="hero-sigil">᯽</div>
+          <div class="hero-figure" aria-label="Ilustrasi abstrak Atlas berarmor biru dan emas">
+            <div class="figure-head"></div><div class="figure-chest"></div>
+            <div class="figure-shoulder left"></div><div class="figure-shoulder right"></div>
+            <div class="figure-sarong"></div><div class="figure-leg left"></div><div class="figure-leg right"></div>
+            <div class="figure-core"></div>
+          </div>
+          <div class="art-caption"><span>ATLAS / SKIN STUDY</span><b>BATIK • OCEAN • STEEL</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skill-section section-wrap" id="skill-lab">
+      <div class="section-heading">
+        <div><p class="eyebrow">INTERACTIVE VFX PLAYGROUND</p><h2>ARENA <em>EFEK SKILL</em></h2></div>
+        <p>Pilih kemampuan untuk memicu simulasi efek. Ketuk berulang untuk melihat ledakan berlapis.</p>
+      </div>
+      <div class="lab-grid">
+        <div class="stage-card">
+          <div class="stage-top"><span><i class="live-dot"></i> VFX PREVIEW</span><span id="effect-name">ULTIMATE · PUSARAN NUSANTARA</span></div>
+          <div class="canvas-wrap">
+            <canvas id="vfx" aria-label="Simulasi animasi efek skill Sarung Atlas"></canvas>
+            <div class="stage-crosshair" aria-hidden="true"></div>
+            <div class="stage-hint" id="stage-hint">TEKAN ARENA UNTUK MEMICU EFEK</div>
+          </div>
+          <div class="stage-bottom"><span id="particle-count">PARTIKEL: 0</span><span id="fps-readout">FPS: --</span><span>CANVAS 2D</span></div>
+        </div>
+        <aside class="controls-card">
+          <p class="control-label">PILIH KEMAMPUAN</p>
+          <div class="skill-list" role="group" aria-label="Pilih efek skill">
+            <button class="skill-btn" data-skill="basic"><span class="skill-icon">✦</span><span><b>Basic Attack</b><small>Pukulan Energi</small></span><kbd>01</kbd></button>
+            <button class="skill-btn" data-skill="one"><span class="skill-icon">◉</span><span><b>Skill 1</b><small>Gelombang Batik</small></span><kbd>02</kbd></button>
+            <button class="skill-btn" data-skill="two"><span class="skill-icon">〰</span><span><b>Skill 2</b><small>Selendang Samudra</small></span><kbd>03</kbd></button>
+            <button class="skill-btn active" data-skill="ultimate"><span class="skill-icon">✺</span><span><b>Ultimate</b><small>Pusaran Nusantara</small></span><kbd>04</kbd></button>
+          </div>
+          <div class="control-divider"></div>
+          <label class="control-label" for="quality">KUALITAS EFEK</label>
+          <select id="quality" class="quality-select">
+            <option value="low">Hemat / HP kentang</option>
+            <option value="balanced" selected>Seimbang</option>
+            <option value="high">Maksimal</option>
+          </select>
+          <div class="toggle-row"><label for="motion">Kurangi gerakan</label><input id="motion" type="checkbox"></div>
+          <button id="replay" class="replay-btn" type="button">↻ ULANGI EFEK</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="design-section section-wrap">
+      <div class="section-heading compact"><div><p class="eyebrow">BAHASA VISUAL</p><h2>DETAIL <em>WARISAN</em></h2></div><p>Motif tradisional diterjemahkan menjadi geometri energi yang terbaca jelas saat pertarungan.</p></div>
+      <div class="detail-grid">
+        <article class="detail-card pattern-card"><div class="pattern-swatch"></div><h3>Tenun Batik</h3><p>Ornamen geometris berulang sebagai identitas lingkaran dan jejak energi.</p></article>
+        <article class="detail-card metal-card"><div class="metal-swatch"><span>᯽</span></div><h3>Emas Ukir</h3><p>Aksen emas hangat memberi kontras terhadap cahaya cyan dan armor navy.</p></article>
+        <article class="detail-card ocean-card"><div class="ocean-swatch"><span>≈</span></div><h3>Samudra Neon</h3><p>Gelombang biru menjadi lapisan utama, bukan kabut yang menutupi aksi.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><span>SARUNG ATLAS / FAN-MADE VISUAL CONCEPT · v0.3.0</span><span>BUKAN MODIFIKASI FILE GAME RESMI</span></footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

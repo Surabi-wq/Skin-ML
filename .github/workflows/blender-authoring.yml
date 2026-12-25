@@ -1,0 +1,46 @@
+name: Sarung Atlas Blender authoring build
+
+on:
+  push:
+    branches:
+      - feature/sarung-atlas-showcase
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-3d-assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and exporter dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes blender python3-numpy libegl1 libgl1
+      - name: Verify Blender, NumPy and EGL
+        run: |
+          blender --version
+          blender --background --python-expr "import bpy; assert bpy.app.version >= (4, 0, 0), bpy.app.version_string; print('Blender', bpy.app.version_string)"
+          test -d /usr/lib/python3/dist-packages/numpy
+          ldconfig -p | grep -F 'libEGL.so.1'
+      - name: Generate scene, GLB and rendered preview
+        env:
+          PYTHONPATH: /usr/lib/python3/dist-packages
+        run: blender --background --python tools/blender/generate_sarung_atlas.py
+      - name: Validate generated deliverables
+        run: python3 tools/validate_blender_build.py
+      - name: Upload verified 3D authoring assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sarung-Atlas-3D-Authoring
+          path: |
+            build/Sarung-Atlas-Original.blend
+            build/Sarung-Atlas-Original.glb
+            build/Sarung-Atlas-Original.png
+          if-no-files-found: error
+          retention-days: 14
