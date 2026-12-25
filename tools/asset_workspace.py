@@ -105,6 +105,8 @@ def copy_zip(source: Path, destination: Path) -> int:
             count += 1
             if total > MAX_TOTAL:
                 raise ValueError("Ukuran total hasil ekstraksi melewati batas.")
+            if target.exists():
+                raise ValueError(f"Duplikasi path dalam ZIP: {info.filename}")
             target.parent.mkdir(parents=True, exist_ok=True)
             with archive.open(info) as src, target.open("wb") as dst:
                 shutil.copyfileobj(src, dst)
@@ -161,7 +163,7 @@ def activate(name: str) -> None:
     WORKSPACE.mkdir(parents=True, exist_ok=True)
     if ACTIVE.exists():
         BACKUPS.mkdir(parents=True, exist_ok=True)
-        backup = BACKUPS / f"active-{int(time.time())}"
+        backup = BACKUPS / f"active-{time.time_ns()}"
         shutil.copytree(ACTIVE, backup)
         print(f"Backup: {backup.relative_to(ROOT)}")
     staged = WORKSPACE / "active.next"
