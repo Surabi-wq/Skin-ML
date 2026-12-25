@@ -2,10 +2,11 @@
   "id": "sarung-atlas",
   "name": "Sarung Atlas",
   "subtitle": "Penjaga Samudra Nusantara",
-  "version": "0.2.0",
-  "packageType": "standalone-html-showcase",
+  "version": "0.3.0",
+  "packageType": "standalone-html-pwa",
   "entry": "index.html",
   "runtime": "browser-html-canvas2d",
+  "offlineSupport": true,
   "gameClientCompatibility": false,
-  "description": "Fan-made interactive visual concept. This package is a browser showcase, not a Mobile Legends client skin installer."
+  "description": "Fan-made interactive visual concept with installable offline-capable web app support. Not a Mobile Legends client skin installer."
 }
